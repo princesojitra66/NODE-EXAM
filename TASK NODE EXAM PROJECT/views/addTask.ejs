@@ -1,0 +1,12 @@
+<%- include("layout",{showNavbar:true,body:`
+<div class="card p-3">
+<h4>Add Task</h4>
+<form method="POST">
+<input class="form-control mb-2" name="title" required>
+<select class="form-control mb-2" name="category" required>
+<option value="">Select Category</option>
+${categories.map(c=>`<option value="${c._id}">${c.name}</option>`).join("")}
+</select>
+<button class="btn btn-primary">Add</button>
+</form>
+</div>`}) %>

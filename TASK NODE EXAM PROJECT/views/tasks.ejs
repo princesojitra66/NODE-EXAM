@@ -1,0 +1,12 @@
+<%- include("layout",{showNavbar:true,body:
+tasks.map(t=>`
+<div class="card p-2 mb-2">
+<strong>${t.title}</strong>
+<div class="text-muted">Category: ${t.category?.name||""}</div>
+${user.role==="admin"?`<div>${t.user?.email}</div>`:""}
+<div>
+<a href="/edit/${t._id}" class="btn btn-sm btn-warning">Edit</a>
+${user.role==="admin"?`<a href="/delete/${t._id}" class="btn btn-sm btn-danger">Delete</a>`:""}
+</div>
+</div>`).join("")
+}) %>
